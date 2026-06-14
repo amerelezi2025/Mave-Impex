@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mave Impex – Materiale Hidraulike Shkodër</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fdfdfc;
+      --card: #ffffff;
+      --fg: #1a2a40;
+      --muted: #6b7c93;
+      --border: #eceae6;
+      --accent: #b89130; /* More refined gold */
+      --accent-hover: #9a7826;
+      --navy: #0f1c2e;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0 2rem;
+    }
+    nav.scrolled { background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); box-shadow: 0 4px 30px rgba(0,0,0,0.03); padding: 0 2rem; }
+    .nav-inner { max-width: 1400px; margin: auto; display: flex; align-items: center; justify-content: space-between; height: 80px; transition: height .4s; }
+    nav.scrolled .nav-inner { height: 70px; }
+    .nav-logo { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .nav-logo img { height: 44px; width: 44px; object-fit: contain; }
+    .nav-logo span { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; }
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--fg); font-size: .9rem; transition: all .3s; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+    .nav-links a:hover { color: var(--accent); }
+    .burger { display: none; background: none; border: none; cursor: pointer; color: var(--accent); font-size: 1.8rem; }
+    .mobile-menu { display: none; flex-direction: column; gap: 1rem; padding: 2rem; position: fixed; top: 80px; left: 0; width: 100%; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .mobile-menu a { text-decoration: none; color: var(--fg); font-size: 1.1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+    .mobile-menu.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663638120022/NgjsRbp7N7EJjejK38xCGr/hero_bathroom-Xcqk4ngBHiuuzA7fjYySkV.webp') center/cover no-repeat;
+      transform: scale(1.02); transition: transform 10s ease-out;
+    }
+    .hero:hover .hero-bg { transform: scale(1.05); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15, 28, 46, 0.75), rgba(15, 28, 46, 0.45)); }
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 1000px; padding: 2rem; }
+    .hero-content h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); color: #fff; line-height: 1.05; margin-bottom: 2rem; letter-spacing: .02em; }
+    .hero-content h1 span { color: var(--accent); }
+    .hero-content p { font-size: clamp(1.2rem, 3vw, 1.6rem); color: rgba(255,255,255,0.9); font-weight: 300; margin-bottom: 3rem; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .btn {
+      display: inline-block; padding: 1.2rem 3.5rem; font-family: 'Inter', sans-serif;
+      font-size: .9rem; font-weight: 600; cursor: pointer; border: none; border-radius: 2px;
+      transition: all .4s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none;
+      text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .btn-gold { background: var(--accent); color: #fff; }
+    .btn-gold:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(184,145,48,0.3); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+
+    /* ── SECTIONS ── */
+    section { padding: 10rem 2rem; }
+    .section-inner { max-width: 1400px; margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 6rem; }
+    .section-heading h2 { font-size: clamp(2.8rem, 6vw, 4rem); color: var(--navy); margin-bottom: 1.5rem; position: relative; display: inline-block; }
+    .section-heading h2::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 60px; height: 2px; background: var(--accent); }
+    .section-heading p { color: var(--muted); max-width: 800px; margin: 2rem auto 0; font-size: 1.2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+    /* ── ICONS ── */
+    .icon-gold { width: 48px; height: 48px; color: var(--accent); margin-bottom: 2rem; }
+
+    /* ── PRODUCTS ── */
+    #produktet { background: #fff; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 3rem; }
+    .product-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 4px;
+      overflow: hidden; transition: all .5s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.06); border-color: var(--accent); }
+    .product-img { height: 320px; overflow: hidden; background: #fff; position: relative; padding: 2rem; }
+    .product-img img { width: 100%; height: 100%; object-fit: contain; transition: transform .8s ease; }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-body { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; text-align: center; }
+    .product-brand { font-size: .75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .2em; margin-bottom: .8rem; }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--navy); margin-bottom: .8rem; line-height: 1.2; }
+    .product-cat { font-size: .9rem; color: var(--muted); margin-bottom: 2rem; font-style: italic; }
+    .product-card .btn { margin-top: auto; width: 100%; padding: 1rem; font-size: .85rem; }
+
+    /* ── BRANDS ── */
+    #brendet { background: var(--navy); color: #fff; }
+    #brendet .section-heading h2 { color: #fff; }
+    #brendet .section-heading h2::after { background: var(--accent); }
+    #brendet .section-heading p { color: rgba(255,255,255,0.6); }
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
+    .brand-card {
+      background: rgba(255,255,255,0.03); padding: 3rem; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      transition: all .4s ease; height: 160px; border: 1px solid rgba(255,255,255,0.05);
+    }
+    .brand-card:hover { background: #fff; transform: translateY(-5px); }
+    .brand-card img { max-height: 80px; max-width: 100%; object-fit: contain; filter: brightness(0) invert(1); transition: all .4s; }
+    .brand-card:hover img { filter: none; }
+    .brand-text { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: #fff; transition: all .4s; }
+    .brand-card:hover .brand-text { color: var(--navy); }
+
+    /* ── WHY US ── */
+    #pse-ne { background: var(--bg); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; }
+    .why-card { text-align: center; padding: 1rem; }
+    .why-card h3 { font-size: 1.8rem; color: var(--navy); margin-bottom: 1.2rem; font-weight: 700; }
+    .why-card p { color: var(--muted); font-size: 1.1rem; line-height: 1.8; font-family: 'Cormorant Garamond', serif; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: #fff; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; }
+    .testi-card { padding: 4rem; background: var(--bg); border-radius: 4px; position: relative; text-align: center; }
+    .stars { color: var(--accent); font-size: 1.2rem; margin-bottom: 2rem; letter-spacing: 5px; }
+    .testi-card blockquote { font-size: 1.4rem; color: var(--navy); font-style: italic; line-height: 1.8; margin-bottom: 2.5rem; font-family: 'Cormorant Garamond', serif; }
+    .testi-card cite { font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); font-style: normal; font-size: .9rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* ── CONTACT ── */
+    #kontakti { background: #fff; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin-bottom: 6rem; }
+    .contact-card { text-align: center; padding: 4rem 2rem; background: var(--bg); border-radius: 4px; transition: all .4s ease; border: 1px solid var(--border); }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.04); }
+    .contact-card h3 { font-size: 1.6rem; color: var(--navy); margin-bottom: 1.5rem; }
+    .contact-card p, .contact-card a { color: var(--muted); font-size: 1.2rem; text-decoration: none; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .contact-card a:hover { color: var(--accent); }
+    .map-wrap { border-radius: 4px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.08); height: 500px; filter: grayscale(0.2); transition: filter .5s; }
+    .map-wrap:hover { filter: grayscale(0); }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: #fff; padding: 8rem 2rem 4rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6rem; max-width: 1400px; margin: 0 auto 6rem; }
+    footer h4 { font-size: 1.4rem; color: var(--accent); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 0.2em; }
+    footer p, footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 1rem; transition: color 0.4s; line-height: 2; }
+    footer a:hover { color: var(--accent); }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 1rem; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 3rem; text-align: center; color: rgba(255,255,255,0.3); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ── WHATSAPP ── */
+    .wa-btn {
+      position: fixed; bottom: 3rem; right: 3rem; z-index: 1000;
+      background: var(--accent); color: #fff; border: none; border-radius: 50%;
+      width: 64px; height: 64px; cursor: pointer;
+      box-shadow: 0 15px 35px rgba(184,145,48,0.3); display: flex; align-items: center; justify-content: center;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .wa-btn:hover { transform: scale(1.1) rotate(15deg); background: var(--accent-hover); }
+    .wa-btn svg { width: 32px; height: 32px; fill: currentColor; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: block; }
+      section { padding: 6rem 1.5rem; }
+      .hero-content h1 { font-size: 3.5rem; }
+      .wa-btn { bottom: 2rem; right: 2rem; width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663638120022/NgjsRbp7N7EJjejK38xCGr/mave_logo-UafdgEvPK4SbkMAjfo3Utu.webp" alt="Mave Impex logo"/>
+      <span>MAVE IMPEX</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#produktet">Produktet</a></li>
+      <li><a href="#brendet">Brendet</a></li>
+      <li><a href="#pse-ne">Pse Ne</a></li>
+      <li><a href="#kontakti">Kontakti</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <svg width="30" height="20" viewBox="0 0 30 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 1H30" stroke="#b89130" stroke-width="2"/>
+        <path d="M0 10H30" stroke="#b89130" stroke-width="2"/>
+        <path d="M0 19H30" stroke="#b89130" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#produktet">Produktet</a>
+    <a href="#brendet">Brendet</a>
+    <a href="#pse-ne">Pse Ne</a>
+    <a href="#kontakti">Kontakti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Elegancë & <span>Cilësi</span> në Çdo Detaj</h1>
+    <p>Destinacioni juaj për materialet hidrosanitare më prestigjioze në Shkodër.</p>
+    <a href="https://wa.me/355682570229?text=Përshëndetje%20Mave%20Impex" target="_blank" class="btn btn-gold">Na Kontaktoni</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="produktet">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Koleksioni ynë Kuruar</h2>
+      <p>Një përzgjedhje ekskluzive e teknologjisë dhe dizajnit italian për banjën tuaj.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/AmBtCAdjonlQbWGZ.jpg" alt="Mishelatore Nobili Acquaviva"/></div>
+        <div class="product-body">
+          <div class="product-brand">Nobili</div>
+          <div class="product-name">Nobili Seria Acquaviva</div>
+          <div class="product-cat">Mishelatore Premium</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/BlPEtRNmdpkigyGD.png" alt="Mishelatore Nobili Mia"/></div>
+        <div class="product-body">
+          <div class="product-brand">Nobili</div>
+          <div class="product-name">Nobili Seria Mia</div>
+          <div class="product-cat">Dizajn Minimalist</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/oVkBViwQFbcCzITP.png" alt="WC Turkoaz Duru"/></div>
+        <div class="product-body">
+          <div class="product-brand">CeraStyle</div>
+          <div class="product-name">Set WC Turkoaz Duru</div>
+          <div class="product-cat">Sisteme Hidrosanitare</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/VCQOqfTWOFDIrVie.jpg" alt="Ariston Velis 80L"/></div>
+        <div class="product-body">
+          <div class="product-brand">Ariston</div>
+          <div class="product-name">Ariston Velis 80L</div>
+          <div class="product-cat">Boliere Inteligjente</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/FTyARdJHORmETtdx.jpg" alt="Pompa Pedrollo PK 60"/></div>
+        <div class="product-body">
+          <div class="product-brand">Pedrollo</div>
+          <div class="product-name">Pompa Pedrollo PK 60</div>
+          <div class="product-cat">Inxhinieri Italiane</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663638120022/MJSTSRGrOqgJziKF.png" alt="Ape Raccorderie Fittings"/></div>
+        <div class="product-body">
+          <div class="product-brand">Ape Raccorderie</div>
+          <div class="product-name">Sisteme Rakorderie</div>
+          <div class="product-cat">Kualitet Industrial</div>
+          <a href="https://wa.me/355682570229" target="_blank" class="btn btn-outline">Kërkoni Informacion</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brendet">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Brendet e Prestigjit</h2>
+      <p>Përfaqësojmë zyrtarisht markat që kanë shkruar historinë e industrisë hidraulike.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-card">
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663638120022/NgjsRbp7N7EJjejK38xCGr/nobili_logo_3f6893ce.png" alt="Nobili" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="brand-text" style="display:none;">Nobili</span>
+      </div>
+      <div class="brand-card">
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663638120022/NgjsRbp7N7EJjejK38xCGr/ariston_logo_9316a5a3.jpg" alt="Ariston" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="brand-text" style="display:none;">Ariston</span>
+      </div>
+      <div class="brand-card">
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663638120022/NgjsRbp7N7EJjejK38xCGr/cerastyle_logo_4ce6db0e.png" alt="CeraStyle" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="brand-text" style="display:none;">CeraStyle</span>
+      </div>
+      <div class="brand-card">
+        <span class="brand-text">Pedrollo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="pse-ne">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Vlerat Tona</h2>
+      <p>Pse arkitektët dhe ndërtuesit më të mirë në Shkodër zgjedhin Mave Impex.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="icon-gold" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Cilësi Origjinale</h3>
+        <p>Vetëm produkte të certifikuara që garantojnë jetëgjatësi dhe performancë maksimale.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon-gold" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 10H19M5 14H19M5 6H19M5 18H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M20 4H4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20C21.1046 20 22 19.1046 22 18V6C22 4.89543 21.1046 4 20 4Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>Gati në Stok</h3>
+        <p>Një inventar i pasur që plotëson nevojat tuaja në kohë rekord, pa pritje të gjata.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon-gold" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M23 21V19C23 17.1636 21.7454 15.5833 20 15.1305" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 3.1305C17.7454 3.5833 19 5.1636 19 7C19 8.8364 17.7454 10.4167 16 10.8695" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Asistencë Teknike</h3>
+        <p>Konsulencë e specializuar për të gjetur zgjidhjet më efikase për projektin tuaj.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon-gold" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M19.4 15C19.7866 14.3333 20 13.5833 20 12.8C20 10.149 17.851 8 15.2 8C14.4167 8 13.6667 8.21333 13 8.6C12.3333 8.21333 11.5833 8 10.8 8C8.14903 8 6 10.149 6 12.8C6 13.5833 6.21333 14.3333 6.6 15C6.21333 15.6667 6 16.4167 6 17.2C6 19.851 8.14903 22 10.8 22C11.5833 22 12.3333 21.7867 13 21.4C13.6667 21.7867 14.4167 22 15.2 22C17.851 22 20 19.851 20 17.2C20 16.4167 19.7866 15.6667 19.4 15Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 2L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Ekskluzivitet</h3>
+        <p>Partneritete direkte me prodhuesit, duke ju ofruar modele unike në treg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Vlerësimet e Klientëve</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Standardi më i lartë i cilësisë që kam gjetur në Shkodër. Çdo produkt flet vetë."</blockquote>
+        <cite>Suad Mati</cite>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Profesionalizëm dhe korrektësi. Materialet italiane janë thjesht të pakonkurrueshme."</blockquote>
+        <cite>Arlind Hoxha</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakti">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Na Vizitoni</h2>
+      <p>Showroom-i ynë është i hapur për t'ju prezantuar me botën e luksit hidrosanitar.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <svg class="icon-gold" style="margin: 0 auto 2rem;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 22C16 18 20 14.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 14.4183 8 18 12 22Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>Vendndodhja</h3>
+        <p>Rruga Et'hem Osmani<br>Shkodër 4001, Shqipëri</p>
+      </div>
+      <div class="contact-card">
+        <svg class="icon-gold" style="margin: 0 auto 2rem;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4741 21.8525 20.7302C21.761 20.9863 21.6369 21.2174 21.4877 21.4092C21.3385 21.601 21.1673 21.7495 20.9844 21.8455C20.8016 21.9415 20.611 21.9831 20.42 21.9673C17.3402 21.6335 14.3853 20.5843 11.77 18.8973C9.33314 17.3414 7.25856 15.2668 5.70273 12.83C4.01127 10.2058 2.9611 7.23842 2.63273 4.14732C2.617 3.9563 2.6586 3.76572 2.75459 3.58288C2.85058 3.40004 2.999 3.22883 3.19084 3.07963C3.38268 2.93043 3.61376 2.80635 3.86987 2.7148C4.12598 2.62325 4.4015 2.56623 4.68 2.56732H7.68C8.16439 2.56297 8.63356 2.73854 8.99616 3.06012C9.35876 3.38171 9.59012 3.82675 9.64573 4.31032C9.7491 5.2828 9.98666 6.23932 10.3527 7.15532C10.4883 7.49343 10.5233 7.86333 10.4536 8.22152C10.3838 8.57971 10.2123 8.91118 9.96 9.17632L8.68 10.4563C10.1264 12.9995 12.2305 15.1036 14.7737 16.55L16.0537 15.27C16.3188 15.0177 16.6503 14.8462 17.0085 14.7764C17.3667 14.7067 17.7366 14.7417 18.0747 14.8773C18.9907 15.2434 19.9472 15.4809 20.9197 15.5843C21.4082 15.6405 21.8573 15.8761 22.1805 16.2464C22.5037 16.6167 22.68 17.0973 22.6757 17.5943L22 16.92Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Na Telefononi</h3>
+        <a href="tel:+355682570229">+355 68 257 0229</a>
+      </div>
+      <div class="contact-card">
+        <svg class="icon-gold" style="margin: 0 auto 2rem;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Orari</h3>
+        <p>E Hënë – E Shtunë<br>08:00 – 16:00</p>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2966.0!2d19.5005738!3d42.0575771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134e0191a1357d1f%3A0xbab73ce6c0d9448e!2sMave%20Impex!5e0!3m2!1sen!2s!4v1234567890"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Mave Impex</h4>
+      <p>Lider në tregtimin e materialeve hidraulike dhe hidrosanitare me cilësi të lartë në veriun e Shqipërisë.</p>
+    </div>
+    <div>
+      <h4>Lidhje të Shpejta</h4>
+      <ul>
+        <li><a href="#produktet">Produktet</a></li>
+        <li><a href="#brendet">Brendet</a></li>
+        <li><a href="#pse-ne">Pse Ne</a></li>
+        <li><a href="#kontakti">Kontakti</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Na Ndiqni</h4>
+      <a href="https://www.instagram.com/mave_impex/" target="_blank">Instagram @mave_impex</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Mave Impex. Të gjitha të drejtat e rezervuara.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/355682570229" target="_blank" class="wa-btn" title="Na kontaktoni në WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  
+  // Close menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
